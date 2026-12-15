@@ -1,13 +1,13 @@
 package dip;
 
 public class NotificationService {
+    private final MessageSender sender;
 
-    public String notifyUser(String channel, String message) {
-        if ("email".equalsIgnoreCase(channel)) {
-            return new EmailSender().send(message);
-        } else if ("sms".equalsIgnoreCase(channel)) {
-            return new SmsSender().send(message);
-        }
-        return message;
+    public NotificationService(MessageSender sender) {
+        this.sender = sender;
+    }
+
+    public String notify(String message) {
+        return sender.send(message);
     }
 }
