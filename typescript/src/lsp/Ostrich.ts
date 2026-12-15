@@ -1,7 +1,4 @@
 import { Bird } from "./Bird.js";
 
-export class Ostrich extends Bird {
-  override fly(): string {
-    throw new Error("Ostrich can't fly");
-  }
-}
+// Les autruches héritent des propriétés communes aux oiseaux sans exposer fly().
+export class Ostrich extends Bird {}

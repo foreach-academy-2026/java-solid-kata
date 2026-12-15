@@ -1,7 +1,9 @@
 import { Bird } from "./Bird.js";
+import type { Flyable } from "./Flyable.js";
 
-export class Sparrow extends Bird {
-  override fly(): string {
+// Stratégie comportementale pour les oiseaux capables de voler.
+export class Sparrow extends Bird implements Flyable {
+  fly(): string {
     return "flap";
   }
 }
