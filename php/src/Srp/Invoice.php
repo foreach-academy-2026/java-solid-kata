@@ -16,16 +16,4 @@ class Invoice
     {
         return $this->customer . ' owes ' . $this->amount;
     }
-
-    public function saveToFile(string $path): void
-    {
-        if (file_put_contents($path, $this->summary() . PHP_EOL) === false) {
-            throw new \RuntimeException("Unable to write invoice to $path");
-        }
-    }
-
-    public function sendEmail(string $to): void
-    {
-        echo 'Email to ' . $to . ': ' . $this->summary() . PHP_EOL;
-    }
 }

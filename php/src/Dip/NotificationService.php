@@ -6,14 +6,12 @@ namespace Kata\Dip;
 
 class NotificationService
 {
-    public function notifyUser(string $channel, string $message): string
+    public function __construct(private readonly MessageSender $sender)
     {
-        if (strcasecmp($channel, 'email') === 0) {
-            return (new EmailSender())->send($message);
-        } elseif (strcasecmp($channel, 'sms') === 0) {
-            return (new SmsSender())->send($message);
-        }
+    }
 
-        return $message;
+    public function notify(string $message): string
+    {
+        return $this->sender->send($message);
     }
 }

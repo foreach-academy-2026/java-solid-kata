@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace Kata\Lsp;
 
-class Bird
+abstract class Bird
 {
-    public function fly(): string
-    {
-        return 'flap';
-    }
 }

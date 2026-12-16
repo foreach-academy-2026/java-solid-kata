@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Kata\Dip;
 
-class EmailSender
+class EmailSender implements MessageSender
 {
     public function send(string $message): string
     {
