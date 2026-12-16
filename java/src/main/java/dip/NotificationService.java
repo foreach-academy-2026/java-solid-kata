@@ -1,13 +1,16 @@
 package dip;
 
+import java.util.Objects;
+
 public class NotificationService {
 
-    public String notifyUser(String channel, String message) {
-        if ("email".equalsIgnoreCase(channel)) {
-            return new EmailSender().send(message);
-        } else if ("sms".equalsIgnoreCase(channel)) {
-            return new SmsSender().send(message);
-        }
-        return message;
+    private final MessageSender sender;
+
+    public NotificationService(MessageSender sender) {
+        this.sender = Objects.requireNonNull(sender, "sender must not be null");
+    }
+
+    public String notify(String message) {
+        return sender.send(message);
     }
 }

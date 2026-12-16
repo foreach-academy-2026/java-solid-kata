@@ -1,6 +1,6 @@
 package isp;
 
-public class PhotoCopier implements MultiFunctionDevice {
+public class PhotoCopier implements Printer, Scanner {
     @Override
     public String print(String content) {
         return "printing: " + content;
@@ -9,10 +9,5 @@ public class PhotoCopier implements MultiFunctionDevice {
     @Override
     public String scan(String content) {
         return "scanning: " + content;
-    }
-
-    @Override
-    public String fax(String content) {
-        throw new UnsupportedOperationException("PhotoCopier cannot fax");
     }
 }
