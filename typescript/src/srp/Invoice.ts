@@ -1,20 +1,14 @@
-import { writeFileSync } from "node:fs";
-
+/**
+ * Données et comportement métier d'une facture uniquement.
+ * La persistance et l'envoi sont délégués à d'autres classes.
+ */
 export class Invoice {
   constructor(
-    private readonly customer: string,
-    private readonly amount: number,
+    readonly customer: string,
+    readonly amount: number,
   ) {}
 
   summary(): string {
     return `${this.customer} owes ${this.amount}`;
-  }
-
-  saveToFile(path: string): void {
-    writeFileSync(path, this.summary() + "\n");
-  }
-
-  sendEmail(to: string): void {
-    console.log(`Email to ${to}: ${this.summary()}`);
   }
 }

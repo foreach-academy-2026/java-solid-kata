@@ -1,13 +1,13 @@
-import { EmailSender } from "./EmailSender.js";
-import { SmsSender } from "./SmsSender.js";
+import type { MessageSender } from "./MessageSender.js";
 
+/**
+ * Module de haut niveau : dépend uniquement de l'abstraction MessageSender,
+ * injectée par le constructeur (pas de new, pas de switch sur un canal).
+ */
 export class NotificationService {
-  notifyUser(channel: string, message: string): string {
-    if (channel.toLowerCase() === "email") {
-      return new EmailSender().send(message);
-    } else if (channel.toLowerCase() === "sms") {
-      return new SmsSender().send(message);
-    }
-    return message;
+  constructor(private readonly sender: MessageSender) {}
+
+  notify(message: string): string {
+    return this.sender.send(message);
   }
 }

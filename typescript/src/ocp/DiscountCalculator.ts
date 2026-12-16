@@ -1,15 +1,15 @@
+import type { DiscountPolicy } from "./DiscountPolicy.js";
+import { StandardDiscount } from "./StandardDiscount.js";
+
+const DEFAULT_POLICY: DiscountPolicy = new StandardDiscount();
+
+/**
+ * Fermé à la modification, ouvert à l'extension :
+ * pour un nouveau type de client, on crée une nouvelle DiscountPolicy
+ * sans toucher à cette classe.
+ */
 export class DiscountCalculator {
-  computeDiscount(customerType: string | null, amount: number): number {
-    if (customerType == null) return 0.0;
-    switch (customerType.toUpperCase()) {
-      case "STANDARD":
-        return 0.0;
-      case "PREMIUM":
-        return amount * 0.1;
-      case "VIP":
-        return amount * 0.2;
-      default:
-        return 0.0;
-    }
+  computeDiscount(policy: DiscountPolicy | null, amount: number): number {
+    return (policy ?? DEFAULT_POLICY).apply(amount);
   }
 }
